@@ -1,3 +1,4 @@
+let books = document.querySelector(".books")
 const myLibrary = [];
 
 function Book(title, author, pages, read) {
@@ -17,7 +18,30 @@ function addBookToLibrary(title, author, pages, read) {
     myLibrary.push(newBook);
 }
 
+function displayBooks() {
+    books.textContent = "";
+    for (const item of myLibrary) {
+        const box = document.createElement("div");
+        const bookTitle = document.createElement("h2");
+        const bookAuthor = document.createElement("div");
+        const bookPages = document.createElement("div");
+        const readStatus = document.createElement("div");
+        bookTitle.textContent = item.title;
+        bookAuthor.textContent = item.author;
+        bookPages.textContent = item.pages;
+        readStatus.textContent = item.read ? "Read" : "Unread";
+        box.appendChild(bookTitle);
+        box.appendChild(bookAuthor);
+        box.appendChild(bookPages);
+        box.appendChild(readStatus);
+        books.appendChild(box);
+    }
+}
+
 addBookToLibrary("harry potter", "jk rowling", 423, true);
 addBookToLibrary("game of thrones", "george rr martin", 633, true);
 addBookToLibrary("the god delusion", "richard dawkins", 459, false);
-console.log(myLibrary)
+displayBooks();
+addBookToLibrary("the alchemist", "paulo coelho", 200, true);
+displayBooks();
+console.table(myLibrary);
