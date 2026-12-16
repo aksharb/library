@@ -19,12 +19,12 @@ cancelBtn.addEventListener("click", () => {
 
 bookForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    console.log(titleInput.value);
-    console.log(authorInput.value);
-    console.log(pagesInput.value);
-    console.log(readInput.checked);
 
     addBookToLibrary(titleInput.value, authorInput.value, pagesInput.value, readInput.checked);
+    displayBooks();
+    console.log(myLibrary);
+    popupForm.close();
+    bookForm.reset();
 });
 
 function Book(title, author, pages, read) {
@@ -63,5 +63,3 @@ function displayBooks() {
         books.appendChild(box);
     }
 }
-
-console.log(myLibrary);
