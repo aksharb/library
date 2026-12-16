@@ -48,6 +48,7 @@ function displayBooks() {
     books.textContent = "";
     for (const item of myLibrary) {
         const box = document.createElement("div");
+        box.classList.add("card");
         const bookTitle = document.createElement("h2");
         const bookAuthor = document.createElement("div");
         const bookPages = document.createElement("div");
