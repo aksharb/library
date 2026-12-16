@@ -1,5 +1,12 @@
 let books = document.querySelector(".books")
 const myLibrary = [];
+let addButton = document.querySelector("#addBtn");
+let popupForm = document.querySelector("#popup");
+
+addButton.addEventListener("click", () => {
+    popup.showModal();
+});
+
 
 function Book(title, author, pages, read) {
     if(!new.target) {
