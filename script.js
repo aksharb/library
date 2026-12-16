@@ -3,13 +3,28 @@ const myLibrary = [];
 let addButton = document.querySelector("#addBtn");
 let popupForm = document.querySelector("#popup");
 let cancelBtn = document.querySelector("#cancelBtn");
-
+let bookForm = document.querySelector("#bookForm");
+const titleInput = document.querySelector("#title");
+const authorInput = document.querySelector("#author");
+const pagesInput = document.querySelector("#pages");
+const readInput = document.querySelector("#read");
 addButton.addEventListener("click", () => {
     popupForm.showModal();
 });
 
 cancelBtn.addEventListener("click", () => {
     popupForm.close();
+    bookForm.reset();
+});
+
+bookForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    console.log(titleInput.value);
+    console.log(authorInput.value);
+    console.log(pagesInput.value);
+    console.log(readInput.checked);
+
+    addBookToLibrary(titleInput.value, authorInput.value, pagesInput.value, readInput.checked);
 });
 
 function Book(title, author, pages, read) {
@@ -49,10 +64,4 @@ function displayBooks() {
     }
 }
 
-addBookToLibrary("harry potter", "jk rowling", 423, true);
-addBookToLibrary("game of thrones", "george rr martin", 633, true);
-addBookToLibrary("the god delusion", "richard dawkins", 459, false);
-displayBooks();
-addBookToLibrary("the alchemist", "paulo coelho", 200, true);
-displayBooks();
-console.table(myLibrary);
+console.log(myLibrary);
