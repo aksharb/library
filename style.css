@@ -95,3 +95,19 @@ h6 {
   width: 400px;
   height: 300px;
 }
+.formBtns {
+  width: 100%;
+}
+.formBtns button {
+  width: 49%;
+  border: 0;
+  border-radius: 5px;
+  height: 40px;
+  cursor: pointer;
+}
+#submitBtn {
+  background-color: #4a943e;
+}
+#cancelBtn {
+  background-color: #e65747;
+}
