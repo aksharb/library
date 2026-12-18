@@ -8,6 +8,8 @@ const titleInput = document.querySelector("#title");
 const authorInput = document.querySelector("#author");
 const pagesInput = document.querySelector("#pages");
 const readInput = document.querySelector("#read");
+
+
 addButton.addEventListener("click", () => {
     popupForm.showModal();
 });
@@ -22,7 +24,6 @@ bookForm.addEventListener("submit", (event) => {
 
     addBookToLibrary(titleInput.value, authorInput.value, pagesInput.value, readInput.checked);
     displayBooks();
-    console.log(myLibrary);
     popupForm.close();
     bookForm.reset();
 });
@@ -49,10 +50,34 @@ function displayBooks() {
     for (const item of myLibrary) {
         const box = document.createElement("div");
         box.classList.add("card");
+        box.dataset.id = item.id;
         const bookTitle = document.createElement("h2");
         const bookAuthor = document.createElement("div");
         const bookPages = document.createElement("div");
         const readStatus = document.createElement("div");
+        const removeBtn = document.createElement("button");
+
+        removeBtn.addEventListener("click", () => {
+            const idToFind = box.dataset.id;
+            const pos = myLibrary.findIndex((libraryItem) => libraryItem.id === idToFind);
+            myLibrary.splice(pos,1);
+            displayBooks();
+        });
+
+        removeBtn.textContent = "Remove";
+        removeBtn.classList.add("removeBtn");
+
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.textContent = "Toggle read";
+        toggleBtn.classList.add("toggleBtn");
+
+        toggleBtn.addEventListener("click", () => {
+            const book = myLibrary.find((libraryItem) => libraryItem.id === box.dataset.id);
+            book.toggleRead();
+            displayBooks();
+        });
+
         bookTitle.textContent = item.title;
         bookAuthor.textContent = item.author;
         bookPages.textContent = item.pages;
@@ -61,6 +86,12 @@ function displayBooks() {
         box.appendChild(bookAuthor);
         box.appendChild(bookPages);
         box.appendChild(readStatus);
+        box.appendChild(removeBtn);
+        box.appendChild(toggleBtn);
         books.appendChild(box);
     }
 }
+
+Book.prototype.toggleRead = function () {
+    this.read = !this.read;
+};

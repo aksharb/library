@@ -137,3 +137,11 @@ h6 {
 #cancelBtn {
   background-color: #e65747;
 }
+.removeBtn {
+  background-color: #e65747;
+  border: none;
+  border-radius: 10px;
+  padding: 6px 10px;
+  margin-top: 16px;
+  cursor: pointer;
+}
